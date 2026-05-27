@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeChef</title>
+    <link rel="stylesheet" href="http://localhost:8000/static/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">HomeChef</a>
+            <a href="/recipes">Retete</a>
+            <a href="/techniques">Tehnici</a>
+            <a href="/masterclasses">Masterclass-uri</a>
+            <a href="/progress">Progres</a>
+            <a href="/buy">Cumpara</a>
+            <a href="/partner_upload">Upload partener</a>
+            <a href="/admin">Admin</a>
+            <a href="/logout">Logout</a>
+        </nav>
+        <p class="user-line">Utilizator: admin (admin)</p>
+    </header>
+    <main>
+        <div class="message"></div>
+        <h1>Admin</h1>
+<p>Continut pending pentru aprobare sau respingere.</p>
+
+        <div class="card">
+            <h3>Reteta test pentru verificare admin</h3>
+            <p><b>Tip:</b> recipe | <b>Bucatar:</b> partener</p>
+            <form method="post" action="/admin" class="inline-form">
+                <input type="hidden" name="kind" value="recipe">
+                <input type="hidden" name="id" value="6">
+                <button name="action" value="approve">Aproba</button>
+                <button name="action" value="reject">Respinge</button>
+            </form>
+        </div>
+        
+
+    </main>
+    <footer>
+        <p>HomeChef - proiect simplu Programare Web</p>
+    </footer>
+</body>
+</html>

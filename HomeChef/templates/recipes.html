@@ -1,0 +1,14 @@
+<h1>Retete avansate</h1>
+<p>{{note}}</p>
+<form method="get" action="/recipes" class="filters">
+    <label>Tehnica</label>
+    <input type="text" name="technique" value="{{technique}}">
+    <label>Ingredient</label>
+    <input type="text" name="ingredient" value="{{ingredient}}">
+    <label>Bucatar</label>
+    <input type="text" name="chef" value="{{chef}}">
+    <button type="submit">Filtreaza</button>
+</form>
+<div class="grid">
+    {{recipes}}
+</div>

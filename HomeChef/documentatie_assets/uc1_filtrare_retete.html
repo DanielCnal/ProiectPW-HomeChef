@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeChef</title>
+    <link rel="stylesheet" href="http://localhost:8000/static/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">HomeChef</a>
+            <a href="/recipes">Retete</a>
+            <a href="/techniques">Tehnici</a>
+            <a href="/masterclasses">Masterclass-uri</a>
+            <a href="/progress">Progres</a>
+            <a href="/buy">Cumpara</a>
+            <a href="/partner_upload">Upload partener</a>
+            <a href="/admin">Admin</a>
+            <a href="/logout">Logout</a>
+        </nav>
+        <p class="user-line">Utilizator: premium (premium)</p>
+    </header>
+    <main>
+        <div class="message"></div>
+        <h1>Retete avansate</h1>
+<p>Ai acces complet la retete.</p>
+<form method="get" action="/recipes" class="filters">
+    <label>Tehnica</label>
+    <input type="text" name="technique" value="fermentare">
+    <label>Ingredient</label>
+    <input type="text" name="ingredient" value="">
+    <label>Bucatar</label>
+    <input type="text" name="chef" value="">
+    <button type="submit">Filtreaza</button>
+</form>
+<div class="grid">
+    
+            <div class="card">
+                <h3>Paine cu maia hidratata 75%</h3>
+                <p><b>Bucatar:</b> Chef Ioana</p>
+                <p><b>Dificultate:</b> avansat | <b>Durata:</b> 24 h</p>
+                <p><b>Tehnica:</b> fermentare | <b>Ingredient:</b> faina</p>
+                <a class="button" href="/recipe?id=2">Vezi detalii</a>
+            </div>
+            
+</div>
+
+    </main>
+    <footer>
+        <p>HomeChef - proiect simplu Programare Web</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeChef</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">HomeChef</a>
+            <a href="/recipes">Retete</a>
+            <a href="/techniques">Tehnici</a>
+            <a href="/masterclasses">Masterclass-uri</a>
+            <a href="/progress">Progres</a>
+            <a href="/buy">Cumpara</a>
+            <a href="/partner_upload">Upload partener</a>
+            <a href="/admin">Admin</a>
+            {{auth_links}}
+        </nav>
+        <p class="user-line">Utilizator: {{user_text}}</p>
+    </header>
+    <main>
+        <div class="message">{{message}}</div>
+        {{content}}
+    </main>
+    <footer>
+        <p>HomeChef - proiect simplu Programare Web</p>
+    </footer>
+</body>
+</html>

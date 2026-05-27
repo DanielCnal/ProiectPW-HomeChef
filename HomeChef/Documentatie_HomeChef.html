@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Documentație HomeChef</title>
+<style>
+@page { size: A4; margin: 2cm; }
+body { font-family: Arial, "Segoe UI", sans-serif; color: #222; line-height: 1.45; font-size: 12pt; }
+h1 { text-align: center; font-size: 24pt; margin-bottom: 24px; }
+h2 { font-size: 18pt; color: #2f5d50; border-bottom: 1px solid #bbb; padding-bottom: 6px; margin-top: 24px; }
+h3 { font-size: 14pt; color: #222; margin-top: 18px; }
+p { margin: 8px 0; text-align: justify; }
+ul { margin-top: 6px; }
+li { margin-bottom: 6px; }
+pre { font-family: Consolas, "Courier New", monospace; background: #f3f3f3; border: 1px solid #ccc; padding: 12px; white-space: pre-wrap; }
+.page { page-break-after: always; }
+.no-break { page-break-inside: avoid; }
+.small { font-size: 10.5pt; color: #444; }
+.table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+.table th, .table td { border: 1px solid #aaa; padding: 8px; vertical-align: top; }
+.table th { background: #eeeeee; }
+img { max-width: 100%; border: 1px solid #ccc; }
+.diagram { width: 100%; border: 1px solid #ccc; }
+.caption { font-size: 10pt; color: #444; text-align: center; margin-top: 6px; }
+.code { font-family: Consolas, "Courier New", monospace; background: #f1f1f1; padding: 2px 4px; }
+</style>
+</head>
+<body>
+
+<section class="page">
+<h1>Documentație proiect HomeChef</h1>
+<h2>1. Introducere și cerințe funcționale din documentul de cerințe</h2>
+<p><b>HomeChef</b> este o aplicație web destinată bucătarilor intermediari și avansați, construită pentru dezvoltarea abilităților culinare prin rețete precise, explicații științifice și masterclass-uri video. Platforma nu este orientată către începători, ci către utilizatori care vor să treacă la un nivel superior și să înțeleagă tehnicile avansate din spatele gătitului.</p>
+<p>Conform documentului de cerințe, platforma trebuie să ofere o colecție de rețete inspirate de bucătari de nivel înalt, cu accent pe tehnici avansate, raporturi exacte, cantități precise și explicații despre știința proceselor culinare. Exemplele de procese vizate sunt fermentarea, emulsificarea, congelarea și înăbușirea.</p>
+
+<h3>Tipuri de utilizatori</h3>
+<ul>
+<li><b>Utilizator fără cont:</b> are acces limitat, doar la câteva rețete vizibile public.</li>
+<li><b>Utilizator gratuit:</b> are acces la mai multe rețete și la conținut de bază, inclusiv explicații științifice.</li>
+<li><b>Utilizator premium:</b> are acces complet la toate rețetele, cursurile și explicațiile disponibile.</li>
+<li><b>Bucătar partener:</b> poate încărca rețete și masterclass-uri, dar conținutul rămâne în așteptare până este verificat de admin.</li>
+<li><b>Admin:</b> verifică și aprobă sau respinge conținutul trimis de bucătarii parteneri.</li>
+</ul>
+
+<h3>Cerințe funcționale principale</h3>
+<ul>
+<li>Afișarea rețetelor avansate cu titlu, bucătar, dificultate, durată, tehnică și ingredient principal.</li>
+<li>Prezentarea cantităților precise, a raporturilor cheie și a rolului ingredientelor în pagina de detaliu a fiecărei rețete.</li>
+<li>Secțiune „Tehnici” cu subcategorii: fermentare, emulsificare, sous-vide, congelare și înăbușire.</li>
+<li>Explicații științifice pentru procese culinare, precum emulsificarea, fermentarea, congelarea și înăbușirea.</li>
+<li>Integrarea unui player video HTML5 pentru masterclass-uri.</li>
+<li>Secțiune „Dezvoltarea aptitudinilor” cu progres simplu pentru tehnici învățate, rețete parcurse și cursuri urmărite.</li>
+<li>Sistem de recenzii și comentarii pentru rețete.</li>
+<li>Căutare și filtrare după tehnică, ingredient și bucătar.</li>
+<li>Autentificare și conturi cu parole salvate prin SHA256.</li>
+<li>Cumpărare simulată one-time pentru seturi individuale de rețete sau cursuri de către utilizatorii de bază.</li>
+<li>Încărcare de rețete/masterclass-uri de către bucătarii parteneri, cu status <span class="code">pending</span> până la aprobarea de către admin.</li>
+</ul>
+</section>
+
+<section class="page">
+<h2>2. Uneltele utilizate</h2>
+<p>Proiectul a fost realizat simplu, fără framework-uri, respectând constrângerea de a folosi doar HTML, CSS și Python cu module standard. Aplicația poate fi pornită cu o singură comandă: <span class="code">python app.py</span>.</p>
+<table class="table">
+<tr><th>Unealtă / tehnologie</th><th>Rol în proiect</th></tr>
+<tr><td>Python 3</td><td>Limbajul folosit pentru backend-ul aplicației.</td></tr>
+<tr><td>http.server</td><td>Modul standard Python folosit pentru crearea serverului web și tratarea cererilor HTTP.</td></tr>
+<tr><td>BaseHTTPRequestHandler</td><td>Clasa folosită pentru rutarea simplă a paginilor și procesarea formularelor GET/POST.</td></tr>
+<tr><td>urllib.parse</td><td>Folosit pentru citirea parametrilor din URL și interpretarea datelor trimise prin formulare.</td></tr>
+<tr><td>sqlite3</td><td>Baza de date locală pentru utilizatori, sesiuni, rețete, tehnici, masterclass-uri, comentarii, progres și achiziții simulate.</td></tr>
+<tr><td>hashlib</td><td>Folosit pentru salvarea parolelor prin algoritmul SHA256.</td></tr>
+<tr><td>os și datetime</td><td>Folosite pentru lucrul cu fișiere locale, căi de proiect, sesiuni și momente de creare.</td></tr>
+<tr><td>HTML5</td><td>Structura paginilor, formulare, linkuri și elementul <span class="code">video</span> pentru masterclass-uri.</td></tr>
+<tr><td>CSS3</td><td>Design simplu, carduri, meniu, formulare, responsive pentru telefon și bară de progres.</td></tr>
+<tr><td>SQLite</td><td>Stocare locală într-un singur fișier, <span class="code">homechef.db</span>.</td></tr>
+</table>
+<p>Nu au fost folosite Flask, Django, framework-uri web sau biblioteci externe. De asemenea, nu a fost folosit JavaScript pentru funcționalități, deoarece formularele și navigarea sunt gestionate direct de backend-ul Python.</p>
+</section>
+
+<section class="page">
+<h2>3. Descrierea arhitecturii proiectului</h2>
+<h3>Structura generală</h3>
+<p>HomeChef este o aplicație web monolitică, potrivită pentru un proiect de student. Toată logica de backend se află în fișierul <span class="code">app.py</span>, iar interfața este împărțită în fișiere HTML aflate în folderul <span class="code">templates</span>. Stilizarea se face printr-un singur fișier CSS, <span class="code">static/style.css</span>.</p>
+<p>Structura proiectului este următoarea:</p>
+<pre>HomeChef/
++-- app.py
++-- homechef.db
++-- static/
+|   +-- style.css
++-- templates/
+    +-- index.html
+    +-- login.html
+    +-- register.html
+    +-- recipes.html
+    +-- recipe_detail.html
+    +-- techniques.html
+    +-- masterclasses.html
+    +-- progress.html
+    +-- buy.html
+    +-- partner_upload.html
+    +-- admin.html
+    +-- layout.html</pre>
+
+<h3>Backend și rutare</h3>
+<p>Serverul este creat cu <span class="code">HTTPServer</span>, iar cererile sunt gestionate printr-o clasă derivată din <span class="code">BaseHTTPRequestHandler</span>. Metoda <span class="code">do_GET</span> afișează pagini, iar metoda <span class="code">do_POST</span> procesează formulare: register, login, comentarii, cumpărare simulată, upload partener și aprobare admin.</p>
+<p>Rutarea este făcută manual prin verificarea valorii din URL. De exemplu, ruta <span class="code">/recipes</span> afișează lista de rețete, <span class="code">/recipe?id=...</span> afișează detaliile unei rețete, <span class="code">/partner_upload</span> gestionează încărcarea de conținut, iar <span class="code">/admin</span> afișează conținutul aflat în așteptare.</p>
+
+<h3>Template-uri și interfață</h3>
+<p>Aplicația folosește o funcție simplă de citire a template-urilor HTML. Fișierul <span class="code">layout.html</span> conține structura comună a paginilor: meniul de sus, zona de mesaj, conținutul paginii și footer-ul. În fiecare pagină sunt înlocuite manual marcaje de forma <span class="code">{{content}}</span>, <span class="code">{{message}}</span> sau <span class="code">{{recipes}}</span>.</p>
+<p>Designul este simplu și curat: meniu superior, carduri pentru rețete și cursuri, formulare clasice, culori neutre și reguli responsive pentru ecrane mici. Nu există animații sau elemente vizuale complicate.</p>
+</section>
+
+<section class="page">
+<h2>3. Descrierea arhitecturii proiectului - continuare</h2>
+<h3>Baza de date</h3>
+<p>Baza de date este creată automat la pornirea aplicației, dacă tabelele nu există deja. Fișierul bazei de date este <span class="code">homechef.db</span>. Tabelele principale sunt:</p>
+<ul>
+<li><b>users:</b> conturi de utilizator, cu username, parolă hash-uită și tip de cont.</li>
+<li><b>sessions:</b> sesiuni simple pe bază de cookie.</li>
+<li><b>recipes:</b> rețete cu tehnică, ingredient principal, cantități, raporturi, nivel de acces și status.</li>
+<li><b>techniques:</b> tehnici culinare și explicații științifice.</li>
+<li><b>masterclasses:</b> cursuri video cu bucătar, dificultate, preț, descriere, nivel de acces și status.</li>
+<li><b>comments:</b> comentarii și rating-uri pentru rețete.</li>
+<li><b>purchases:</b> achiziții simulate one-time pentru seturi individuale.</li>
+<li><b>progress:</b> progresul utilizatorului pentru dezvoltarea aptitudinilor.</li>
+</ul>
+
+<h3>Autentificare și acces</h3>
+<p>La înregistrare, parola este transformată cu SHA256 și apoi salvată în baza de date. La login, parola introdusă este hash-uită din nou și comparată cu valoarea salvată. Dacă datele sunt corecte, aplicația creează un token de sesiune și îl trimite browserului prin cookie.</p>
+<p>Accesul la rețete și masterclass-uri depinde de tipul utilizatorului. Vizitatorii au acces doar la conținutul de nivel public, utilizatorii gratuiți au acces la mai mult conținut, iar utilizatorii premium, bucătarii parteneri și adminul au acces complet. Conținutul trimis de bucătarii parteneri primește status <span class="code">pending</span>, deci nu este afișat public până la aprobarea adminului.</p>
+
+<h3>Fluxuri importante</h3>
+<p>Fluxul pentru rețete începe în pagina <span class="code">recipes.html</span>, unde utilizatorul poate filtra după tehnică, ingredient sau bucătar. Când deschide o rețetă, pagina <span class="code">recipe_detail.html</span> afișează cantități precise, raporturi cheie, explicația științifică și formularul de comentarii.</p>
+<p>Fluxul pentru bucătar partener începe în <span class="code">partner_upload.html</span>. Partenerul trimite o rețetă sau un masterclass, iar aplicația salvează conținutul cu status <span class="code">pending</span>. Adminul vede acest conținut în <span class="code">admin.html</span> și poate alege aprobarea sau respingerea.</p>
+<p>Fluxul de cumpărare este simulat în pagina <span class="code">buy.html</span>. Utilizatorul gratuit alege un set, completează un formular simplu, iar aplicația marchează setul ca achiziționat în tabela <span class="code">purchases</span>. Nu se procesează plăți reale.</p>
+</section>
+
+<section class="page">
+<h2>4. Diagrama Entitate Relație</h2>
+<p>Diagrama de mai jos prezintă principalele entități ale aplicației HomeChef și relațiile dintre ele.</p>
+<img class="diagram" src="documentatie_assets/diagrama_er_homechef.svg" alt="Diagrama ER HomeChef">
+<p class="caption">Diagrama ER pentru baza de date HomeChef</p>
+</section>
+
+<section>
+<h2>5. Screenshot-uri pentru 2 cazuri de utilizare mai complexe</h2>
+<h3>Caz de utilizare 1: filtrarea rețetelor după tehnică</h3>
+<p>Utilizatorul premium accesează pagina de rețete și filtrează conținutul după tehnica „fermentare”. Aplicația afișează doar rețetele aprobate care respectă filtrul și nivelul de acces al utilizatorului.</p>
+<img src="documentatie_assets/screenshot_1_filtrare_retete.png" alt="Screenshot filtrare retete HomeChef">
+<p class="caption">Filtrare rețete după tehnica fermentare</p>
+
+<h3>Caz de utilizare 2: verificarea conținutului trimis de bucătar partener</h3>
+<p>Bucătarul partener trimite o rețetă nouă, iar aceasta intră în sistem cu status pending. Adminul deschide pagina de administrare și poate aproba sau respinge conținutul.</p>
+<img src="documentatie_assets/screenshot_2_admin_pending.png" alt="Screenshot admin pending HomeChef">
+<p class="caption">Adminul vede conținutul pending și are opțiuni de aprobare sau respingere</p>
+</section>
+
+</body>
+</html>
